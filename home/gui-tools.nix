@@ -29,6 +29,11 @@
     # google-chrome (added as x86_64 only package at the bottom)
     # microsoft-edge (added as x86_64 only package at the bottom)
 
+    ladybird
+    qutebrowser
+    librewolf
+
+
     ######################
     ### OFFICE-RELATED ###
     ######################
