@@ -44,7 +44,7 @@
     scummvm         # SCUMM games
 
     pcsx2           # PS2
-    # rpcs3           # PS3 - not building 2026-07-03
+    rpcs3           # PS3 - not building 2026-07-03
 
     ppsspp-sdl-wayland # Playstation portable (wayland)
 
