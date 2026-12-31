@@ -23,14 +23,14 @@
     ### BROWSERS ###
     ################
     # firefox (added above as a program with options)
-    floorp-bin # std youtube profile
+    # floorp-bin # std youtube profile - removed from nix os 2026-12-27 due to missing maintainer
 #    brave
     chromium
     # google-chrome (added as x86_64 only package at the bottom)
     # microsoft-edge (added as x86_64 only package at the bottom)
 
-    ladybird
-    qutebrowser
+#    ladybird
+#    qutebrowser - does not compile, silly python dependency
     librewolf
 
 

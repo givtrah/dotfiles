@@ -30,7 +30,7 @@ let
     COMBAT
     S4Vectors
     GEOquery
-    HDF5Array
+#    HDF5Array
     mogene10sttranscriptcluster_db
     mogene11sttranscriptcluster_db
 

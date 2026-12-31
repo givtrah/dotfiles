@@ -81,7 +81,17 @@
 #          config.allowUnfree = true; # Ensures unfree dependencies resolve cleanly if needed
 #        }).zotero;
 #      };
-
+      # Workaround for nixpkgs waypaper 2.8 metadata mismatch (.dist-info reports 2.7)
+      waypaperOverlay = final: prev: {
+        waypaper = prev.waypaper.overrideAttrs (old: {
+          nativeBuildInputs = builtins.filter (p:
+            let
+              n = p.pname or p.name or "";
+            in
+            !(lib.hasPrefix "pythonMetadataCheckHook" n || lib.hasPrefix "python-metadata-check-hook" n)
+          ) (old.nativeBuildInputs or [ ]);
+        });
+      };
 
 
       # Host dictionary with explicitly named Home-Manager state versions
@@ -126,7 +136,7 @@
         modules = shared-modules ++ hostData.extraModules ++ [
           ./hosts/${hostName} 
           {
-            nixpkgs.overlays = [ overlay-stable ]; # zoteroOverlay ];
+            nixpkgs.overlays = [ overlay-stable waypaperOverlay ]; # zoteroOverlay ];
             # Assign the dictionary Home-manager state version
             home-manager.users.${username}.home.stateVersion = hostData.homeManagerStateVersion;
           }

@@ -92,7 +92,7 @@
     hugo # static site generator
     luarocks
     yarn # Javascript package manager
-    devenv # python development
+#    devenv # python development
     direnv
     nodejs
     bun
